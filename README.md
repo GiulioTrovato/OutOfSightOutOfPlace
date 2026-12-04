@@ -102,7 +102,7 @@ See Table 1 of the paper for the visible control, the *both* and *any-change* qu
 
 The 960 videos with their visibility records, the scene generator, the prompts, the model scores and the evaluation code are released on Hugging Face:
 
-**https://huggingface.co/datasets/giulio77/OutOfSightOutOfPlace**
+**https://huggingface.co/datasets/GiulioTrovato/OutOfSightOutOfPlace**
 
 
 ## Repository layout
