@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the paper below."
+title: "Out of Sight, Out of Place"
+type: software
+authors:
+  - family-names: "Trovato"
+    given-names: "Giulio"
+    affiliation: "Politecnico di Milano"
+  - family-names: "Sbrolli"
+    given-names: "Cristian"
+    affiliation: "Politecnico di Milano"
+preferred-citation:
+  type: conference-paper
+  title: "Out of Sight, Out of Place: Colour Survives Occlusion in Video-Language Models, Location Does Not"
+  authors:
+    - family-names: "Trovato"
+      given-names: "Giulio"
+      affiliation: "Politecnico di Milano"
+    - family-names: "Sbrolli"
+      given-names: "Cristian"
+      affiliation: "Politecnico di Milano"
+  collection-title: "AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models"
+  year: 2027
+  url: "https://openreview.net/forum?id=WNEbE83N47"
