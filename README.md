@@ -12,7 +12,7 @@ Accepted at the **AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-
 
 [![GitHub](https://img.shields.io/badge/GitHub-OutOfSightOutOfPlace-181717?logo=github)](https://github.com/GiulioTrovato/OutOfSightOutOfPlace)
 [![OpenReview](https://img.shields.io/badge/OpenReview-WNEbE83N47-8c1b13)](https://openreview.net/forum?id=WNEbE83N47)
-[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-OutOfSightOutOfPlace-yellow)](https://huggingface.co/datasets/giulio77/OutOfSightOutOfPlace)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-OutOfSightOutOfPlace-yellow)](https://huggingface.co/datasets/GiulioTrovato/OutOfSightOutOfPlace)
 <!-- TODO(camera-ready): arXiv badge, paper PDF link -->
 
 ---
@@ -62,7 +62,7 @@ s = (g_A − g_B) / 2     content signal
 | **score** | signal points to the changed video (s > 0) | 50% |
 | **single** | correct in one order, averaged over both | 50% |
 
-A reference implementation is in [`src/oosoop/metrics.py`](src/oosoop/metrics.py):
+The paper's numbers are computed by `paper/scripts/`. A small standalone version of the metrics, with tests against the paper's significance thresholds, is in [`src/oosoop/metrics.py`](src/oosoop/metrics.py):
 
 ```python
 from oosoop.metrics import summarize, above_chance_threshold
@@ -98,26 +98,77 @@ Hidden (blocks on), pooled over 1–5 objects, 120 pairs per cell. **a** = answe
 
 See Table 1 of the paper for the visible control, the *both* and *any-change* questions, and single-order accuracy.
 
-## Data, generator and evaluation code
+## Data
 
-The 960 videos with their visibility records, the scene generator, the prompts, the model scores and the evaluation code are released on Hugging Face:
+The 960 videos, their visibility records, the layouts, the prompts and the model scores are on Hugging Face:
+**https://huggingface.co/datasets/GiulioTrovato/OutOfSightOutOfPlace** (CC BY 4.0).
 
-**https://huggingface.co/datasets/GiulioTrovato/OutOfSightOutOfPlace**
+## Code
 
-
-## Repository layout
+This repository holds the scene generator, the renderer, the VLM and V-JEPA 2 evaluation, and the scripts that produce
+the paper's figures and tables. All scripts run from the repository root and use paths relative to it. The `.slurm`
+files are the job scripts we used on a Slurm cluster; each one shows the exact command and can be run with `bash` after
+setting `SLURM_SUBMIT_DIR=$PWD` (and `SLURM_ARRAY_TASK_ID` for array jobs).
 
 ```
-src/oosoop/metrics.py   bias / signal decomposition, condition summaries, binomial thresholds
-tests/                  checks against the thresholds reported in the paper
+occlusion_memory_benchmark/memory_v2/code/   layouts, rendering, assembly, leak checks, VLM / V-JEPA 2 / human evaluation
+occlusion_memory_benchmark/memory_v2/layouts_sizes_k5/   the 15 layouts used in the paper
+occlusion_memory_benchmark/pilot_v1/          shared configuration (ffmpeg path)
+orbit_translation_pilot/code/                 scene, geometry and pixel utilities used by the renderer
+lib/                                          hidden-state evaluation helpers
+paper/scripts/                                figures and tables of the paper
+src/oosoop/metrics.py, tests/                 standalone reference for the bias / signal metrics and significance thresholds
 ```
+
+### Setup
+
+- Python 3.11+ with `pip install -r requirements.txt` (analysis, figures, V-JEPA 2).
+- Blender 4.5 LTS at `.local/blender/blender` (rendering only).
+- ffmpeg with libx264 at `.local/video/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2`, or edit `FFMPEG` in the
+  scripts and `ffmpeg` in `occlusion_memory_benchmark/pilot_v1/config.json`.
+- VLMs: a separate environment with vLLM (`occlusion_memory_benchmark/memory_v2/code/install_vllm.slurm`) and the
+  checkpoints in `.local/models/vlm/<name>` (`download_vlms.slurm`): `Qwen/Qwen3-VL-{2B,8B,32B,30B-A3B}-Instruct`,
+  `OpenGVLab/InternVL3_5-{2B,8B,38B}-HF`.
+- V-JEPA 2: the official repository at `.local/vjepa2` and the ViT-L checkpoint at `.local/models/vitl.pt`.
+
+### Reproduce the paper's results from the released data
 
 ```bash
 git clone https://github.com/GiulioTrovato/OutOfSightOutOfPlace
 cd OutOfSightOutOfPlace
-pip install -e ".[test]"
-pytest
+pip install -r requirements.txt
+hf download GiulioTrovato/OutOfSightOutOfPlace --repo-type dataset --exclude 'code/*' \
+    --local-dir occlusion_memory_benchmark/memory_v2/dataset_sizes
+python paper/scripts/make_result_tables.py   # appendix tables -> paper/tables/
+python paper/scripts/make_figures.py         # figures and main tables -> paper/figures/, paper/tables/
 ```
+
+### Regenerate the dataset
+
+Code in `occlusion_memory_benchmark/memory_v2/code/`; the paper's dataset uses k = 1-5 objects and the layout types
+`wide`, `close`, `in_line`.
+
+1. **Layouts** (`layouts_sizes.py`): object, block and camera placement with the visibility constraints; the 15 layouts
+   used in the paper are in `occlusion_memory_benchmark/memory_v2/layouts_sizes_k5/`.
+2. **Render** (`render_layout.py` in Blender; `render_sizes.slurm`): one run per layout x camera path x world x block
+   setting, 64 frames with RGB, object-ID masks and per-object reference silhouettes, and `record.json` with per-frame
+   visibility:
+   `sbatch --array=0-239 --export=ALL,SIZES="1 2 3 4 5",KINDS="wide close in_line",LAYOUT_DIR=occlusion_memory_benchmark/memory_v2/layouts_sizes_k5 render_sizes.slurm`
+3. **Assemble** (`assemble_k2.py`; `assemble_sizes.slurm`): cuts each video from a history render (frames 0-31) and an
+   ending render (frames 32-63), encodes it losslessly, and checks that the hidden frames are identical in all 16
+   videos of a condition.
+4. **Leak checks** (`leak_render.py`, `leak_analyze.py`, `sunpause_*.py`): the controls described in the appendix.
+
+### Evaluate
+
+- **VLMs** (`eval_vlm_vllm.py`, prompts and questions in `eval_vlm_k2.py`): two-video choice, both orders, scoring the
+  log-probabilities of "Video 1" and "Video 2". Main set: `eval_vlm_vllm.slurm <model> pairs-vllm-<model>`; one-object
+  wordings: `eval_vlm_vllm.slurm <model> k1places-vllm-<model> --k1-places`.
+- **V-JEPA 2** (`eval_vjepa_k2.py --dataset sizes`): surprise of the changed against the still video with the same
+  history.
+- **Humans** (`human_eval_web_k2.py`): builds the browser experiment from the videos.
+- **Analysis**: `paper/scripts/make_figures.py` and `make_result_tables.py` compute answers, scores, position bias and
+  content signal from the runs.
 
 ## Citation
 
@@ -134,4 +185,4 @@ pytest
 
 ## License
 
-Code in this repository is released under the [MIT License](LICENSE). The dataset is distributed under the license stated on its Hugging Face card.
+Code: [MIT](LICENSE). Data: CC BY 4.0.

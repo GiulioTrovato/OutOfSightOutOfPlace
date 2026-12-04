@@ -1,0 +1,123 @@
+{
+ "targets": [
+  {
+   "id": "target_0",
+   "shape": "sphere",
+   "color": "orange",
+   "position": [
+    -1.2090197397078395,
+    -0.3073087265844938,
+    0.5
+   ],
+   "yaw": -0.022009165763310364
+  }
+ ],
+ "occluders": [
+  {
+   "id": "occluder_0",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -0.5440588828685278,
+    -5.638288926963022,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": 0.12409425534803209
+  },
+  {
+   "id": "occluder_1",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    0.5638382589703195,
+    -2.8569746357098174,
+    0.5
+   ],
+   "occ_fraction": 0.68,
+   "yaw": -0.07877216333402616
+  }
+ ],
+ "probed_pair": [
+  0
+ ],
+ "ghost": {
+  "shape": "pyramid",
+  "color": "green",
+  "position": [
+   0.8291739102504698,
+   0.5044490651326207,
+   0.5
+  ]
+ },
+ "orbit": {
+  "L": 0.0,
+  "seen_frames": [
+   [
+    [
+     28
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     21
+    ],
+    [
+     25
+    ]
+   ]
+  ]
+ },
+ "translation": {
+  "L": 8.0,
+  "seen_frames": [
+   [
+    [
+     24
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     17
+    ]
+   ]
+  ]
+ },
+ "k": 1,
+ "layout_id": "s1_close",
+ "kind": "close",
+ "series": "sizes_v2",
+ "seed": 20261133214,
+ "base_tries": 215,
+ "D": 10.0,
+ "orbit_deg": 45.0,
+ "cam_z": 0.5,
+ "rule": {
+  "min_seen_frames_probed": 8,
+  "min_seen_frames_distractors_whole_video": 2,
+  "seen_fraction": 0.5,
+  "hidden_frames": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "before": [
+   0,
+   29
+  ],
+  "after": [
+   34,
+   63
+  ]
+ }
+}

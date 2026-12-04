@@ -1,0 +1,165 @@
+{
+ "targets": [
+  {
+   "id": "target_0",
+   "shape": "cylinder",
+   "color": "red",
+   "position": [
+    -0.8869014403994409,
+    -1.4868808979830597,
+    0.5
+   ],
+   "yaw": 0.0281049971174694
+  },
+  {
+   "id": "target_1",
+   "shape": "pyramid",
+   "color": "blue",
+   "position": [
+    1.492004546532094,
+    1.2000954453450332,
+    0.5
+   ],
+   "yaw": -0.1661674483655766
+  },
+  {
+   "id": "target_2",
+   "shape": "cube",
+   "color": "orange",
+   "position": [
+    3.30345655096544,
+    0.23161234054037116,
+    0.5
+   ],
+   "yaw": -0.14807086669401404
+  }
+ ],
+ "occluders": [
+  {
+   "id": "occluder_0",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -0.4434507201997204,
+    -5.74344044899153,
+    0.5
+   ],
+   "occ_fraction": 0.5,
+   "yaw": 0.10380607592178921
+  },
+  {
+   "id": "occluder_1",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    0.8206025005926517,
+    -3.8399475050602314,
+    0.5
+   ],
+   "occ_fraction": 0.55,
+   "yaw": -0.13243384571163638
+  },
+  {
+   "id": "occluder_2",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    1.486555447934448,
+    -5.395774446756833,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": -0.3123020470081708
+  }
+ ],
+ "probed_pair": [
+  0,
+  1
+ ],
+ "orbit": {
+  "L": 0.0,
+  "seen_frames": [
+   [
+    [
+     27,
+     8,
+     14
+    ],
+    [
+     9,
+     21,
+     28
+    ]
+   ],
+   [
+    [
+     8,
+     28,
+     14
+    ],
+    [
+     21,
+     9,
+     28
+    ]
+   ]
+  ]
+ },
+ "translation": {
+  "L": 8.0,
+  "seen_frames": [
+   [
+    [
+     23,
+     10,
+     0
+    ],
+    [
+     12,
+     11,
+     24
+    ]
+   ],
+   [
+    [
+     10,
+     23,
+     0
+    ],
+    [
+     11,
+     12,
+     24
+    ]
+   ]
+  ]
+ },
+ "k": 3,
+ "layout_id": "s3_in_line",
+ "kind": "in_line",
+ "series": "sizes_v2",
+ "seed": 20261144127,
+ "base_tries": 1128,
+ "D": 10.0,
+ "orbit_deg": 45.0,
+ "cam_z": 0.5,
+ "rule": {
+  "min_seen_frames_probed": 8,
+  "min_seen_frames_distractors_whole_video": 2,
+  "seen_fraction": 0.5,
+  "hidden_frames": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "before": [
+   0,
+   29
+  ],
+  "after": [
+   34,
+   63
+  ]
+ }
+}

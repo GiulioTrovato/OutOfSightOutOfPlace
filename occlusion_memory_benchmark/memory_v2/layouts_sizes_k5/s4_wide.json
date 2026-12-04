@@ -1,0 +1,196 @@
+{
+ "targets": [
+  {
+   "id": "target_0",
+   "shape": "cube",
+   "color": "red",
+   "position": [
+    -2.1491314453000614,
+    0.4114801919651068,
+    0.5
+   ],
+   "yaw": -0.006275378059967324
+  },
+  {
+   "id": "target_1",
+   "shape": "sphere",
+   "color": "blue",
+   "position": [
+    2.3864212433754224,
+    0.20857301058727987,
+    0.5
+   ],
+   "yaw": -0.003650566990723026
+  },
+  {
+   "id": "target_2",
+   "shape": "cylinder",
+   "color": "purple",
+   "position": [
+    -3.4308930501956008,
+    -1.1582923521423005,
+    0.5
+   ],
+   "yaw": -0.1258399628765643
+  },
+  {
+   "id": "target_3",
+   "shape": "pyramid",
+   "color": "orange",
+   "position": [
+    3.7337383619370277,
+    -1.1907186062044033,
+    0.5
+   ],
+   "yaw": -0.06442976870927622
+  }
+ ],
+ "occluders": [
+  {
+   "id": "occluder_0",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -1.1820222949150339,
+    -4.2736858944191916,
+    0.5
+   ],
+   "occ_fraction": 0.55,
+   "yaw": 0.20356036667755886
+  },
+  {
+   "id": "occluder_1",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    1.3125316838564824,
+    -4.385284844176995,
+    0.5
+   ],
+   "occ_fraction": 0.55,
+   "yaw": -0.2296425889039935
+  },
+  {
+   "id": "occluder_2",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -1.5439018725880205,
+    -6.021231558464035,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": 0.3701494596911036
+  },
+  {
+   "id": "occluder_3",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    1.6801822628716625,
+    -6.035823372791981,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": -0.4008889132018018
+  }
+ ],
+ "probed_pair": [
+  0,
+  1
+ ],
+ "orbit": {
+  "L": 0.0,
+  "seen_frames": [
+   [
+    [
+     15,
+     12,
+     28,
+     0
+    ],
+    [
+     13,
+     17,
+     0,
+     28
+    ]
+   ],
+   [
+    [
+     12,
+     15,
+     28,
+     0
+    ],
+    [
+     17,
+     13,
+     0,
+     28
+    ]
+   ]
+  ]
+ },
+ "translation": {
+  "L": 8.0,
+  "seen_frames": [
+   [
+    [
+     15,
+     10,
+     24,
+     0
+    ],
+    [
+     11,
+     14,
+     0,
+     24
+    ]
+   ],
+   [
+    [
+     10,
+     15,
+     24,
+     0
+    ],
+    [
+     14,
+     11,
+     0,
+     24
+    ]
+   ]
+  ]
+ },
+ "k": 4,
+ "layout_id": "s4_wide",
+ "kind": "wide",
+ "series": "sizes_v2",
+ "seed": 20261113570,
+ "base_tries": 571,
+ "D": 10.0,
+ "orbit_deg": 45.0,
+ "cam_z": 0.5,
+ "rule": {
+  "min_seen_frames_probed": 8,
+  "min_seen_frames_distractors_whole_video": 2,
+  "seen_fraction": 0.5,
+  "hidden_frames": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "before": [
+   0,
+   29
+  ],
+  "after": [
+   34,
+   63
+  ]
+ }
+}

@@ -1,0 +1,352 @@
+<title>Object Memory Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column, a lab-protocol card; the video stage is the only dark object. */
+:root {
+  --bg: #f3f4f6; --card: #ffffff; --ink: #1b1f27; --muted: #5d6573; --line: #d9dde4;
+  --accent: #2b59c3; --accent-ink: #ffffff; --chosen: #e6edfb; --ok: #1f7a4d; --warn: #9a4b00; --err-bg: #fdecec; --err-ink: #7c1515;
+  --stage: #0b0c0f;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161a; --card: #1d2026; --ink: #e8eaee; --muted: #a0a7b3; --line: #343943;
+    --accent: #8aa8f0; --accent-ink: #0f1420; --chosen: #24304a; --ok: #6cc79a; --warn: #f0a560; --err-bg: #3a1c1c; --err-ink: #ffc9c9;
+    --stage: #000000; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14161a; --card: #1d2026; --ink: #e8eaee; --muted: #a0a7b3; --line: #343943;
+  --accent: #8aa8f0; --accent-ink: #0f1420; --chosen: #24304a; --ok: #6cc79a; --warn: #f0a560; --err-bg: #3a1c1c; --err-ink: #ffc9c9;
+  --stage: #000000; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); }
+main { max-width: 640px; margin: 0 auto; padding-block: 24px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 12px; text-wrap: balance; font-weight: 600; }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding-left: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.field { display: block; margin: 14px 0 6px; font-weight: 600; }
+input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+button { font: inherit; cursor: pointer; border-radius: 8px; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.primary { margin-top: 16px; width: 100%; padding: 12px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.primary:disabled { opacity: 0.4; cursor: default; }
+.sets { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.sets button { padding: 8px 0; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--font-mono); }
+.sets button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 440px) { .sets { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.note { border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; margin-top: 10px; border: 1px solid var(--line); }
+.error { background: var(--err-bg); color: var(--err-ink); border-color: transparent; margin-bottom: 16px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.top h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.status { font-size: 0.85rem; color: var(--muted); }
+.status.ok { color: var(--ok); } .status.warn { color: var(--warn); }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+.progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1; background: var(--stage); border-radius: 10px; overflow: hidden; margin: 12px 0 0; }
+.stage video { width: 100%; height: 100%; display: block; visibility: hidden; }
+.stage video.on { visibility: visible; }
+.stage .msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; color: #f2f3f5; }
+.q { margin-top: 18px; }
+.q .label { font-weight: 600; margin-bottom: 8px; }
+.opts { display: grid; gap: 8px; }
+.opts.two { grid-template-columns: 1fr 1fr; }
+.opt { padding: 10px 12px; text-align: left; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--chosen); box-shadow: inset 0 0 0 1px var(--accent); }
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+</style>
+
+<main>
+  <div class="note error" id="error" hidden></div>
+
+  <section id="start" class="card">
+    <h1>Object memory study</h1>
+    <p>You will watch 32 short videos, 8 seconds each. Each shows two coloured objects on a floor while the camera moves. In some videos gray blocks hide the objects for a moment.</p>
+    <ul>
+      <li>Each video plays <b>once</b>. Watch it to the end.</li>
+      <li>Then the video disappears and you answer questions about the two objects: their colours at the start and at the end, and whether they swapped colours, places, both, or nothing.</li>
+      <li>If you are not sure, give your best guess.</li>
+    </ul>
+    <p class="muted">It takes about 10 minutes. Your answers are saved after every video, so you can close the page and continue later with the same name and set.</p>
+    <label class="field" for="pid">Your name or participant code</label>
+    <input id="pid" type="text" autocomplete="off" placeholder="e.g. P03">
+    <div class="field" id="setlabel">Video set</div>
+    <div class="sets" id="set" role="group" aria-labelledby="setlabel"></div>
+    <p class="muted" id="setnote" style="margin-top:8px"></p>
+    <div class="note" id="resume" hidden></div>
+    <div class="note" id="storage-note" hidden></div>
+    <button class="primary" id="begin" disabled>Start</button>
+  </section>
+
+  <section id="trial" hidden>
+    <div class="top"><h2 id="counter" class="mono"></h2><span class="status" id="saved"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="card">
+      <p id="intro"></p>
+      <div class="stage" id="stage">
+        <video id="video" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+        <div class="msg" id="msg"></div>
+      </div>
+      <button class="primary" id="play" disabled>Loading videos…</button>
+      <div id="questions" hidden></div>
+      <button class="primary" id="next" hidden disabled>Next video</button>
+    </div>
+  </section>
+
+  <section id="done" class="card" hidden>
+    <h1>Thank you</h1>
+    <p>You answered all <span id="ndone" class="mono"></span> videos.</p>
+    <p id="done-saved"></p>
+    <button class="primary" id="download" hidden>Download my answers</button>
+    <p class="muted" id="download-note"></p>
+  </section>
+</main>
+
+<script>/*MANIFEST*/</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function showError(msg) { var e = $('error'); e.textContent = msg; e.hidden = false; }
+  window.addEventListener('error', function (ev) { showError('Page error: ' + ev.message + '. Please tell the person running the study.'); });
+  var M = window.HUMAN_EVAL;
+  if (!M || !M.sets) { showError('The list of videos is missing from this page. Please tell the person running the study.'); return; }
+
+  var FPS = M.fps, SEG = M.segment_frames / M.fps, DUR = M.video_frames / M.fps;
+  var REPLAY = false;
+  var state = null, trials = null, cur = null;
+  var db = null, user = null, downloads = null, uid = null, remote = null, writing = Promise.resolve(), remoteOk = null;
+
+  // capabilities light up when available; the page works without them (answers kept in this browser)
+  var caps = (window.claude && window.claude.use) ? Promise.all([
+    window.claude.use('db').catch(function () { return null; }),
+    window.claude.use('user').catch(function () { return null; }),
+    window.claude.use('downloads').catch(function () { return null; })
+  ]).then(function (r) { db = r[0]; user = r[1]; downloads = r[2]; return user ? user.id() : null; })
+    .then(function (id) { uid = id; }).catch(function () {}) : Promise.resolve();
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsKey(pid, set) { return 'omstudy:' + M.version + ':' + pid + ':' + set; }
+  function remoteRef() { return db && uid ? db.collection('sessions').doc(uid) : null; }
+  function loadRemote() {
+    var ref = remoteRef(); if (!ref) return Promise.resolve(null);
+    return withTimeout(ref.get(), 10000).then(function (s) { return s && s.exists ? JSON.parse(JSON.stringify(s.data())) : {}; }).catch(function () { return null; });
+  }
+  function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout' }); }, ms); })]); }
+
+  function setStatus() {
+    var s = $('saved');
+    if (remoteOk === true) { s.textContent = 'answers saved to the study'; s.className = 'status ok'; }
+    else if (remoteOk === false) { s.textContent = 'saved in this browser only'; s.className = 'status warn'; }
+    else { s.textContent = ''; s.className = 'status'; }
+  }
+  function save() {
+    lsSet(lsKey(state.participant, state.set), JSON.stringify(state));
+    var ref = remoteRef();
+    if (!ref) { remoteOk = false; setStatus(); return; }
+    remote = remote || {};
+    remote.participant = state.participant;
+    remote.updated = new Date().toISOString();
+    remote.sets = remote.sets || {};
+    remote.sets['set' + (state.set + 1)] = JSON.parse(JSON.stringify(state));
+    var body = JSON.parse(JSON.stringify(remote));
+    writing = writing.then(function () { return withTimeout(ref.set(body), 15000); })
+      .then(function () { remoteOk = true; setStatus(); }, function () { remoteOk = false; setStatus(); });
+  }
+
+  // seeded shuffle (participant + set), so a resumed session keeps its order
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // start screen
+  var chosen = 0, box = $('set');
+  for (var s = 0; s < M.sets.length; s++) {
+    (function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = v + 1; b.setAttribute('aria-label', 'Set ' + (v + 1));
+      b.onclick = function () { choose(v); }; box.appendChild(b);
+    })(s);
+  }
+  function choose(v) {
+    chosen = v;
+    Array.prototype.forEach.call(box.children, function (b, i) { b.setAttribute('aria-pressed', String(i === v)); });
+    checkResume();
+  }
+  $('setnote').textContent = 'Click the set number you were given. If you were not given one, keep the highlighted set. Sets 1–' + M.sets.length + ' together cover all ' + M.n_videos + ' videos.';
+  function checkResume() {
+    var pid = $('pid').value.trim(); $('begin').disabled = !pid;
+    var raw = pid ? lsGet(lsKey(pid, chosen)) : null, note = $('resume');
+    if (raw) { var st = JSON.parse(raw); note.textContent = 'Found your saved answers for set ' + (chosen + 1) + ' (' + st.trials.length + ' of ' + M.sets[chosen].length + ' videos). Start continues where you stopped.'; note.hidden = false; }
+    else note.hidden = true;
+  }
+  $('pid').addEventListener('input', checkResume);
+  choose(Math.floor(Math.random() * M.sets.length));
+  caps.then(function () {
+    if (!(db && uid)) {
+      var n = $('storage-note'); n.hidden = false;
+      n.textContent = 'This view cannot save answers to the study (open the link while signed in to claude.ai). Answers will stay in this browser; at the end you can download them and send the file to the person running the study.';
+    }
+  });
+
+  $('begin').addEventListener('click', function () {
+    var pid = $('pid').value.trim(), set = chosen;
+    $('begin').disabled = true; $('begin').textContent = 'Starting…';
+    caps.then(loadRemote).then(function (doc) {
+      remote = doc;
+      var local = lsGet(lsKey(pid, set)); local = local ? JSON.parse(local) : null;
+      var fromRemote = doc && doc.sets && doc.sets['set' + (set + 1)];
+      if (fromRemote && fromRemote.participant !== pid) fromRemote = null;
+      var best = [local, fromRemote].filter(Boolean).sort(function (a, b) { return b.trials.length - a.trials.length; })[0];
+      state = best || { version: M.version, participant: pid, set: set, replay_allowed: REPLAY, user_agent: navigator.userAgent,
+                        started: new Date().toISOString(), finished: null, trials: [] };
+      trials = shuffle(M.sets[set], rng(hash(pid + '|' + set)));
+      $('start').hidden = true; $('trial').hidden = false;
+      loadVideo(set);
+    });
+  });
+
+  // the set's video file: segment j starts at j * SEG seconds; frames 64-79 of each segment are black padding
+  // Preferred: download the whole set file (~4.5 MB) and play it from memory. If this view refuses that (no blob:
+  // media), stream the file instead; then each video waits until its own 8 s are buffered before it plays.
+  var video = $('video'), ready = false, streaming = false, attempt = 0;
+  function loadVideo(set) {
+    var name = 'sets/set' + String(set + 1).padStart(2, '0') + '.mp4', play = $('play');
+    function failed() { play.textContent = 'The videos could not be loaded (' + name + '). Please reload the page.'; }
+    function use(src, onError) {
+      var my = ++attempt;
+      video.onerror = function () { if (my === attempt) onError(); };
+      video.onloadeddata = function () { if (my !== attempt || ready) return; ready = true; next(); };
+      video.src = src; video.load();
+    }
+    function stream() { streaming = true; play.textContent = 'Loading videos…'; use(name, failed); }
+    next();
+    fetch(name).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var total = +r.headers.get('content-length') || 0;
+      if (!r.body || !r.body.getReader) return r.blob();
+      var reader = r.body.getReader(), parts = [], got = 0;
+      return (function pump() {
+        return reader.read().then(function (x) {
+          if (x.done) return new Blob(parts, { type: 'video/mp4' });
+          parts.push(x.value); got += x.value.length;
+          if (total) play.textContent = 'Loading videos… ' + Math.min(100, Math.round(100 * got / total)) + '%';
+          return pump();
+        });
+      })();
+    }).then(function (blob) { use(URL.createObjectURL(blob), stream); }, stream);
+  }
+  function buffered(a, b) {
+    var r = video.buffered;
+    for (var i = 0; i < r.length; i++) if (r.start(i) <= a + 0.05 && r.end(i) >= b - 0.05) return true;
+    return false;
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden && cur && cur.playing) cur.interrupted = true; });
+
+  function next() {
+    var i = state.trials.length;
+    if (i >= trials.length) return finish();
+    var t = trials[i];
+    if (!cur || cur.index !== i) cur = { index: i, id: t.id, answers: {}, plays: 0, interrupted: false, t_end: null, playing: false };
+    $('counter').textContent = 'Video ' + (i + 1) + ' / ' + trials.length;
+    $('bar').style.width = (100 * i / trials.length) + '%';
+    $('intro').textContent = 'This video shows two coloured objects, a ' + t.shapes[0] + ' and a ' + t.shapes[1] + ', on a floor; there may also be gray blocks. The camera moves during the video.';
+    $('questions').hidden = true; $('questions').innerHTML = '';
+    $('next').hidden = true; $('next').disabled = true;
+    $('stage').hidden = false; $('msg').textContent = ''; video.classList.remove('on');
+    var play = $('play'); play.hidden = false;
+    if (!ready) { play.disabled = true; return; }
+    play.disabled = false; play.textContent = 'Play video';
+    play.onclick = function () { start(t); };
+    setStatus();
+  }
+  function start(t) {
+    var play = $('play'); play.hidden = true; cur.plays += 1;
+    var t0 = t.segment * SEG, stop = t0 + DUR;  // black padding follows, so a late stop shows black
+    video.onseeked = function () {
+      video.onseeked = null;
+      var waited = 0;
+      (function wait() {  // streaming only: play once this video's 8 s are buffered (after 20 s, play anyway)
+        if (streaming && !buffered(t0, Math.min(stop, video.duration || stop)) && waited < 20000) {
+          $('msg').textContent = 'Loading this video…'; waited += 200; return setTimeout(wait, 200);
+        }
+        $('msg').textContent = ''; go();
+      })();
+    };
+    function go() {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { play.hidden = false; play.textContent = 'Play video'; });
+      cur.playing = true;
+      requestAnimationFrame(function first() { if (video.currentTime > t0) video.classList.add('on'); else requestAnimationFrame(first); });
+      (function watch() {
+        if (video.currentTime >= stop) return finishPlay(t);
+        requestAnimationFrame(watch);
+      })();
+      video.ontimeupdate = function () { if (video.currentTime >= stop) finishPlay(t); };
+    }
+    video.currentTime = t0 + 0.001;
+  }
+  function finishPlay(t) {
+    if (!cur.playing) return;
+    cur.playing = false; video.ontimeupdate = null;
+    video.pause(); video.classList.remove('on'); $('stage').hidden = true;
+    if (cur.t_end === null) cur.t_end = performance.now();
+    if (!$('questions').innerHTML) questions(t);
+  }
+  function group(qid, label, options, two) {
+    var wrap = document.createElement('div'); wrap.className = 'q';
+    var l = document.createElement('div'); l.className = 'label'; l.textContent = label; wrap.appendChild(l);
+    var opts = document.createElement('div'); opts.className = 'opts' + (two ? ' two' : ''); opts.setAttribute('role', 'group'); opts.setAttribute('aria-label', label);
+    options.forEach(function (op) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', 'false'); b.textContent = op;
+      b.onclick = function () {
+        Array.prototype.forEach.call(opts.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); cur.answers[qid] = op; $('next').disabled = Object.keys(cur.answers).length < 5;
+      };
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts); $('questions').appendChild(wrap);
+  }
+  function questions(t) {
+    group('what', 'Compare the two objects at the start and at the end of the video. Which describes what happened?', M.what_options, false);
+    ['start', 'end'].forEach(function (when) {
+      t.shapes.forEach(function (sh) { group(when + '_' + sh, 'At the ' + when + ' of the video, what color is the ' + sh + '?', t.colors, true); });
+    });
+    $('questions').hidden = false; $('next').hidden = false;
+    $('next').onclick = submit;
+  }
+  function submit() {
+    state.trials.push({ index: cur.index, id: cur.id, answers: cur.answers, plays: cur.plays, interrupted: cur.interrupted,
+                        rt_ms: Math.round(performance.now() - cur.t_end), answered_at: new Date().toISOString() });
+    if (state.trials.length >= trials.length) state.finished = state.finished || new Date().toISOString();
+    save(); window.scrollTo(0, 0); next();
+  }
+  function finish() {
+    $('trial').hidden = true; $('done').hidden = false;
+    $('ndone').textContent = state.trials.length;
+    var name = 'human_k2_' + state.participant.replace(/[^A-Za-z0-9_-]+/g, '_') + '_set' + (state.set + 1) + '.json';
+    function show() {
+      if (remoteOk) { $('done-saved').textContent = 'Your answers are saved to the study. You can close this page.'; }
+      else { $('done-saved').textContent = 'Your answers could not be saved to the study from this view. Please download them and send the file to the person running the study.'; }
+      if (downloads) {
+        $('download').hidden = false;
+        $('download').onclick = function () {
+          downloads.save({ filename: name, data: JSON.stringify(state, null, 1) })
+            .then(function () { $('download-note').textContent = 'Saved as ' + name + '.'; },
+                  function (e) { $('download-note').textContent = e && e.code === 'declined' ? 'Download cancelled.' : 'Downloading is not available here.'; });
+        };
+      } else if (!remoteOk) {
+        $('download-note').textContent = 'Downloading is not available in this view. Keep this page open and contact the person running the study.';
+      }
+    }
+    writing.then(show, show);
+  }
+})();
+</script>

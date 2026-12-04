@@ -1,0 +1,6 @@
+# Blender 4.x includes bpy and NumPy for rendering. External QA requires:
+numpy>=1.26
+Pillow>=10
+# Standalone post-QA visibility figures:
+matplotlib>=3.8
+# config.yaml is JSON-compatible YAML; no YAML dependency is required.

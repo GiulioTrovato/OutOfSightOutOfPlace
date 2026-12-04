@@ -1,0 +1,227 @@
+{
+ "targets": [
+  {
+   "id": "target_0",
+   "shape": "sphere",
+   "color": "orange",
+   "position": [
+    -1.2090197397078395,
+    -0.3073087265844938,
+    0.5
+   ],
+   "yaw": -0.022009165763310364
+  },
+  {
+   "id": "target_1",
+   "shape": "pyramid",
+   "color": "green",
+   "position": [
+    0.8291739102504698,
+    0.5044490651326207,
+    0.5
+   ],
+   "yaw": -0.07139521941978605
+  },
+  {
+   "id": "target_2",
+   "shape": "cone",
+   "color": "yellow",
+   "position": [
+    2.3977264189320833,
+    1.9608666165603807,
+    0.5
+   ],
+   "yaw": 0.12131621547891974
+  },
+  {
+   "id": "target_3",
+   "shape": "cylinder",
+   "color": "blue",
+   "position": [
+    -3.9229863004509156,
+    0.3151493081982606,
+    0.5
+   ],
+   "yaw": 0.22024609994639768
+  },
+  {
+   "id": "target_4",
+   "shape": "cube",
+   "color": "purple",
+   "position": [
+    4.310617147730156,
+    2.648319633785724,
+    0.5
+   ],
+   "yaw": -0.2605338821529736
+  }
+ ],
+ "occluders": [
+  {
+   "id": "occluder_0",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -0.5440588828685278,
+    -5.638288926963022,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": 0.12409425534803209
+  },
+  {
+   "id": "occluder_1",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    0.5638382589703195,
+    -2.8569746357098174,
+    0.5
+   ],
+   "occ_fraction": 0.68,
+   "yaw": -0.07877216333402616
+  },
+  {
+   "id": "occluder_2",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    1.0789768885194375,
+    -4.6176100225478285,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": -0.1978419353634626
+  },
+  {
+   "id": "occluder_3",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -2.549941095293095,
+    -3.29515294967113,
+    0.5
+   ],
+   "occ_fraction": 0.65,
+   "yaw": 0.36342056533830225
+  },
+  {
+   "id": "occluder_4",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    2.8019011460246013,
+    -1.7785922380392787,
+    0.5
+   ],
+   "occ_fraction": 0.65,
+   "yaw": -0.32846038019640644
+  }
+ ],
+ "probed_pair": [
+  0,
+  1
+ ],
+ "orbit": {
+  "L": 0.0,
+  "seen_frames": [
+   [
+    [
+     12,
+     11,
+     0,
+     25,
+     3
+    ],
+    [
+     8,
+     12,
+     9,
+     4,
+     15
+    ]
+   ],
+   [
+    [
+     11,
+     12,
+     0,
+     25,
+     3
+    ],
+    [
+     12,
+     8,
+     9,
+     4,
+     15
+    ]
+   ]
+  ]
+ },
+ "translation": {
+  "L": 8.0,
+  "seen_frames": [
+   [
+    [
+     18,
+     10,
+     0,
+     19,
+     0
+    ],
+    [
+     10,
+     10,
+     2,
+     0,
+     19
+    ]
+   ],
+   [
+    [
+     10,
+     18,
+     0,
+     19,
+     0
+    ],
+    [
+     10,
+     10,
+     2,
+     0,
+     19
+    ]
+   ]
+  ]
+ },
+ "k": 5,
+ "layout_id": "s5_close",
+ "kind": "close",
+ "series": "sizes_v2",
+ "seed": 20261133214,
+ "base_tries": 215,
+ "D": 10.0,
+ "orbit_deg": 45.0,
+ "cam_z": 0.5,
+ "rule": {
+  "min_seen_frames_probed": 8,
+  "min_seen_frames_distractors_whole_video": 2,
+  "seen_fraction": 0.5,
+  "hidden_frames": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "before": [
+   0,
+   29
+  ],
+  "after": [
+   34,
+   63
+  ]
+ }
+}

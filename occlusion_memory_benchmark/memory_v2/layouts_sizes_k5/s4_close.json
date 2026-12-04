@@ -1,0 +1,196 @@
+{
+ "targets": [
+  {
+   "id": "target_0",
+   "shape": "sphere",
+   "color": "orange",
+   "position": [
+    -1.2090197397078395,
+    -0.3073087265844938,
+    0.5
+   ],
+   "yaw": -0.022009165763310364
+  },
+  {
+   "id": "target_1",
+   "shape": "pyramid",
+   "color": "green",
+   "position": [
+    0.8291739102504698,
+    0.5044490651326207,
+    0.5
+   ],
+   "yaw": -0.07139521941978605
+  },
+  {
+   "id": "target_2",
+   "shape": "cylinder",
+   "color": "purple",
+   "position": [
+    2.441652177378865,
+    2.7014691816376732,
+    0.5
+   ],
+   "yaw": 0.04319083779139326
+  },
+  {
+   "id": "target_3",
+   "shape": "cube",
+   "color": "yellow",
+   "position": [
+    -3.9711978088980855,
+    2.8446356605657543,
+    0.5
+   ],
+   "yaw": 0.18668602510602977
+  }
+ ],
+ "occluders": [
+  {
+   "id": "occluder_0",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -0.5440588828685278,
+    -5.638288926963022,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": 0.12409425534803209
+  },
+  {
+   "id": "occluder_1",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    0.5638382589703195,
+    -2.8569746357098174,
+    0.5
+   ],
+   "occ_fraction": 0.68,
+   "yaw": -0.07877216333402616
+  },
+  {
+   "id": "occluder_2",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    1.0987434798204891,
+    -4.284338868263047,
+    0.5
+   ],
+   "occ_fraction": 0.45,
+   "yaw": -0.18991706716109874
+  },
+  {
+   "id": "occluder_3",
+   "shape": "cube",
+   "color": "gray",
+   "position": [
+    -2.382718685338851,
+    -2.2932186036605486,
+    0.5
+   ],
+   "occ_fraction": 0.6,
+   "yaw": 0.29984981146525475
+  }
+ ],
+ "probed_pair": [
+  0,
+  1
+ ],
+ "orbit": {
+  "L": 0.0,
+  "seen_frames": [
+   [
+    [
+     10,
+     15,
+     0,
+     21
+    ],
+    [
+     9,
+     21,
+     28,
+     5
+    ]
+   ],
+   [
+    [
+     15,
+     10,
+     0,
+     21
+    ],
+    [
+     20,
+     9,
+     28,
+     5
+    ]
+   ]
+  ]
+ },
+ "translation": {
+  "L": 8.0,
+  "seen_frames": [
+   [
+    [
+     20,
+     10,
+     0,
+     21
+    ],
+    [
+     13,
+     9,
+     24,
+     3
+    ]
+   ],
+   [
+    [
+     10,
+     21,
+     0,
+     21
+    ],
+    [
+     9,
+     13,
+     24,
+     3
+    ]
+   ]
+  ]
+ },
+ "k": 4,
+ "layout_id": "s4_close",
+ "kind": "close",
+ "series": "sizes_v2",
+ "seed": 20261133214,
+ "base_tries": 215,
+ "D": 10.0,
+ "orbit_deg": 45.0,
+ "cam_z": 0.5,
+ "rule": {
+  "min_seen_frames_probed": 8,
+  "min_seen_frames_distractors_whole_video": 2,
+  "seen_fraction": 0.5,
+  "hidden_frames": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "before": [
+   0,
+   29
+  ],
+  "after": [
+   34,
+   63
+  ]
+ }
+}

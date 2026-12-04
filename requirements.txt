@@ -1,0 +1,9 @@
+# analysis, figures and tables
+numpy>=1.26
+Pillow>=10
+matplotlib>=3.8
+# V-JEPA 2 evaluation (plus the official V-JEPA 2 repository, see README)
+torch>=2.4
+# downloading the data
+huggingface_hub>=0.25
+# VLM evaluation runs in its own environment with vllm (see install_vllm.slurm)

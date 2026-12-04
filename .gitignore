@@ -1,7 +1,10 @@
-__pycache__/
+!assets/*.png
 *.egg-info/
-.pytest_cache/
-.venv/
 *.mp4
 *.png
-!assets/*.png
+.local/
+.pytest_cache/
+.scratch/
+.venv/
+__pycache__/
+occlusion_memory_benchmark/memory_v2/dataset_sizes/
