@@ -1,10 +1,8 @@
-!assets/*.png
-*.egg-info/
-*.mp4
-*.png
-.local/
-.pytest_cache/
-.scratch/
-.venv/
 __pycache__/
-occlusion_memory_benchmark/memory_v2/dataset_sizes/
+*.egg-info/
+.venv/
+code/.local/
+code/.scratch/
+code/occlusion_memory_benchmark/memory_v2/dataset_sizes/
+code/paper/figures/
+code/paper/tables/

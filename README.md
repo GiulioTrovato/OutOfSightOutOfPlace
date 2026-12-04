@@ -62,14 +62,7 @@ s = (g_A − g_B) / 2     content signal
 | **score** | signal points to the changed video (s > 0) | 50% |
 | **single** | correct in one order, averaged over both | 50% |
 
-The paper's numbers are computed by `paper/scripts/`. A small standalone version of the metrics, with tests against the paper's significance thresholds, is in [`src/oosoop/metrics.py`](src/oosoop/metrics.py):
-
-```python
-from oosoop.metrics import summarize, above_chance_threshold
-
-summarize([(g_a, g_b), ...])        # -> ConditionSummary(n, answer, score, single)
-above_chance_threshold(24, 0.25)    # -> 11  (one-sided binomial, p < 0.05)
-```
+The analysis scripts in `code/paper/scripts/` compute all three from the model runs.
 
 ## Models
 
@@ -105,47 +98,53 @@ The 960 videos, their visibility records, the layouts, the prompts and the model
 
 ## Code
 
-This repository holds the scene generator, the renderer, the VLM and V-JEPA 2 evaluation, and the scripts that produce
-the paper's figures and tables. All scripts run from the repository root and use paths relative to it. The `.slurm`
-files are the job scripts we used on a Slurm cluster; each one shows the exact command and can be run with `bash` after
+All code is in [`code/`](code/): the scene generator, the renderer, the VLM and V-JEPA 2 evaluation, and the scripts
+that produce the paper's figures and tables. **Run every command from inside `code/`**; the scripts use paths relative
+to it. The `.slurm` files are the job scripts we used on a Slurm cluster; each one shows the exact command and can be run with `bash` after
 setting `SLURM_SUBMIT_DIR=$PWD` (and `SLURM_ARRAY_TASK_ID` for array jobs).
 
 ```
-occlusion_memory_benchmark/memory_v2/code/   layouts, rendering, assembly, leak checks, VLM / V-JEPA 2 / human evaluation
-occlusion_memory_benchmark/memory_v2/layouts_sizes_k5/   the 15 layouts used in the paper
-occlusion_memory_benchmark/pilot_v1/          shared configuration (ffmpeg path)
-orbit_translation_pilot/code/                 scene, geometry and pixel utilities used by the renderer
-lib/                                          hidden-state evaluation helpers
-paper/scripts/                                figures and tables of the paper
-src/oosoop/metrics.py, tests/                 standalone reference for the bias / signal metrics and significance thresholds
+README.md
+LICENSE
+CITATION.cff
+code/
+├── requirements.txt
+├── occlusion_memory_benchmark/
+│   ├── memory_v2/code/            layouts, rendering, assembly, leak checks, VLM / V-JEPA 2 / human evaluation
+│   ├── memory_v2/layouts_sizes_k5/  the 15 layouts used in the paper
+│   ├── pilot_v1/config.json       shared configuration (ffmpeg path)
+│   └── code/                      V-JEPA 2 model adapter
+├── orbit_translation_pilot/code/  scene, geometry and pixel utilities used by the renderer
+├── lib/                           hidden-state evaluation helpers
+└── paper/scripts/                 figures and tables of the paper
 ```
 
 ### Setup
 
-- Python 3.11+ with `pip install -r requirements.txt` (analysis, figures, V-JEPA 2).
-- Blender 4.5 LTS at `.local/blender/blender` (rendering only).
-- ffmpeg with libx264 at `.local/video/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2`, or edit `FFMPEG` in the
-  scripts and `ffmpeg` in `occlusion_memory_benchmark/pilot_v1/config.json`.
-- VLMs: a separate environment with vLLM (`occlusion_memory_benchmark/memory_v2/code/install_vllm.slurm`) and the
-  checkpoints in `.local/models/vlm/<name>` (`download_vlms.slurm`): `Qwen/Qwen3-VL-{2B,8B,32B,30B-A3B}-Instruct`,
+- Python 3.11+ with `pip install -r code/requirements.txt` (analysis, figures, V-JEPA 2).
+- Blender 4.5 LTS at `code/.local/blender/blender` (rendering only).
+- ffmpeg with libx264 at `code/.local/video/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2`, or edit `FFMPEG` in the
+  scripts and `ffmpeg` in `code/occlusion_memory_benchmark/pilot_v1/config.json`.
+- VLMs: a separate environment with vLLM (`code/occlusion_memory_benchmark/memory_v2/code/install_vllm.slurm`) and the
+  checkpoints in `code/.local/models/vlm/<name>` (`download_vlms.slurm`): `Qwen/Qwen3-VL-{2B,8B,32B,30B-A3B}-Instruct`,
   `OpenGVLab/InternVL3_5-{2B,8B,38B}-HF`.
-- V-JEPA 2: the official repository at `.local/vjepa2` and the ViT-L checkpoint at `.local/models/vitl.pt`.
+- V-JEPA 2: the official repository at `code/.local/vjepa2` and the ViT-L checkpoint at `code/.local/models/vitl.pt`.
 
 ### Reproduce the paper's results from the released data
 
 ```bash
 git clone https://github.com/GiulioTrovato/OutOfSightOutOfPlace
-cd OutOfSightOutOfPlace
+cd OutOfSightOutOfPlace/code
 pip install -r requirements.txt
 hf download GiulioTrovato/OutOfSightOutOfPlace --repo-type dataset --exclude 'code/*' \
     --local-dir occlusion_memory_benchmark/memory_v2/dataset_sizes
-python paper/scripts/make_result_tables.py   # appendix tables -> paper/tables/
-python paper/scripts/make_figures.py         # figures and main tables -> paper/figures/, paper/tables/
+python paper/scripts/make_result_tables.py   # appendix tables -> code/paper/tables/
+python paper/scripts/make_figures.py         # figures and main tables -> code/paper/figures/, code/paper/tables/
 ```
 
 ### Regenerate the dataset
 
-Code in `occlusion_memory_benchmark/memory_v2/code/`; the paper's dataset uses k = 1-5 objects and the layout types
+Code in `code/occlusion_memory_benchmark/memory_v2/code/`; the paper's dataset uses k = 1-5 objects and the layout types
 `wide`, `close`, `in_line`.
 
 1. **Layouts** (`layouts_sizes.py`): object, block and camera placement with the visibility constraints; the 15 layouts
@@ -167,7 +166,7 @@ Code in `occlusion_memory_benchmark/memory_v2/code/`; the paper's dataset uses k
 - **V-JEPA 2** (`eval_vjepa_k2.py --dataset sizes`): surprise of the changed against the still video with the same
   history.
 - **Humans** (`human_eval_web_k2.py`): builds the browser experiment from the videos.
-- **Analysis**: `paper/scripts/make_figures.py` and `make_result_tables.py` compute answers, scores, position bias and
+- **Analysis**: `code/paper/scripts/make_figures.py` and `make_result_tables.py` compute answers, scores, position bias and
   content signal from the runs.
 
 ## Citation
