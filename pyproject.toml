@@ -3,10 +3,11 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "oosoop"
+name = "OutOfSightOutOfPlace"
 version = "0.1.0"
 description = "Metrics for 'Out of Sight, Out of Place' (two-video choice: position bias vs. content signal)"
 readme = "README.md"
+urls = { Homepage = "https://github.com/GiulioTrovato/OutOfSightOutOfPlace", Paper = "https://openreview.net/forum?id=WNEbE83N47" }
 requires-python = ">=3.9"
 license = { text = "MIT" }
 

@@ -1,4 +1,6 @@
-# Out of Sight, Out of Place
+# OutOfSightOutOfPlace
+
+### Out of Sight, Out of Place
 
 **Colour Survives Occlusion in Video-Language Models, Location Does Not**
 
@@ -8,6 +10,7 @@ Politecnico di Milano
 
 Accepted at the **AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models**.
 
+[![GitHub](https://img.shields.io/badge/GitHub-OutOfSightOutOfPlace-181717?logo=github)](https://github.com/GiulioTrovato/OutOfSightOutOfPlace)
 [![OpenReview](https://img.shields.io/badge/OpenReview-WNEbE83N47-8c1b13)](https://openreview.net/forum?id=WNEbE83N47)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-out--of--sight--out--of--place-yellow)](https://huggingface.co/datasets/oosoop-anon/out-of-sight-out-of-place)
 <!-- TODO(camera-ready): arXiv badge, paper PDF link -->
@@ -101,7 +104,7 @@ The 960 videos with their visibility records, the scene generator, the prompts, 
 
 **https://huggingface.co/datasets/oosoop-anon/out-of-sight-out-of-place**
 
-<!-- TODO(camera-ready): move/rename the HF repo out of the anonymous account and update all links -->
+<!-- TODO(camera-ready): move the HF dataset to the main account as OutOfSightOutOfPlace and update all links -->
 
 ## Repository layout
 
@@ -111,6 +114,8 @@ tests/                  checks against the thresholds reported in the paper
 ```
 
 ```bash
+git clone https://github.com/GiulioTrovato/OutOfSightOutOfPlace
+cd OutOfSightOutOfPlace
 pip install -e ".[test]"
 pytest
 ```
@@ -123,7 +128,8 @@ pytest
   author    = {Trovato, Giulio and Sbrolli, Cristian},
   booktitle = {AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models},
   year      = {2027},
-  url       = {https://openreview.net/forum?id=WNEbE83N47}
+  url       = {https://openreview.net/forum?id=WNEbE83N47},
+  note      = {Code: https://github.com/GiulioTrovato/OutOfSightOutOfPlace}
 }
 ```
 
