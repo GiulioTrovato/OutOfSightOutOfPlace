@@ -96,6 +96,7 @@ def main():
                 a, s, si, n = counts(sel(rs, blocks=bl, q=q, prop=prop)); cells += [pct(a, n), pct(s, n), pct(si, n)]
             out.append(f"{'Qwen' if fam == 'Qwen3-VL' else 'InternVL'} {size} & " + ' & '.join(cells) + ' \\\\')
     out += ['\\bottomrule', '\\end{tabular}']
+    TAB.mkdir(parents=True, exist_ok=True)
     (TAB / 'tab_app_pooled.tex').write_text('\n'.join(out) + '\n')
 
     # scores per number of objects
