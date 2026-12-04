@@ -22,8 +22,8 @@ if [ ! -x "$ENV/bin/python" ]; then
 fi
 "$ENV/bin/python" -m pip install --upgrade pip
 t0=$(date +%s)
-"$ENV/bin/python" -m pip install vllm
-echo "pip install vllm took $(( $(date +%s) - t0 )) s"
+"$ENV/bin/python" -m pip install "vllm==0.33.0"  # version used for the paper
+echo "pip install vllm==0.33.0 took $(( $(date +%s) - t0 )) s"
 "$ENV/bin/python" -m pip freeze > "$ENV/freeze.txt"
 "$ENV/bin/python" -m pip check || echo "pip check reported conflicts (above)"
 "$ENV/bin/python" - <<'EOF'

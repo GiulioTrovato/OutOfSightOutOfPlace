@@ -125,7 +125,7 @@ code/
 - Blender 4.5 LTS at `code/.local/blender/blender` (rendering only).
 - ffmpeg with libx264 at `code/.local/video/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2`, or edit `FFMPEG` in the
   scripts and `ffmpeg` in `code/occlusion_memory_benchmark/pilot_v1/config.json`.
-- VLMs: a separate environment with vLLM (`code/occlusion_memory_benchmark/memory_v2/code/install_vllm.slurm`) and the
+- VLMs: a separate environment with vLLM 0.33.0, the version used for the paper (`code/occlusion_memory_benchmark/memory_v2/code/install_vllm.slurm`) and the
   checkpoints in `code/.local/models/vlm/<name>` (`download_vlms.slurm`): `Qwen/Qwen3-VL-{2B,8B,32B,30B-A3B}-Instruct`,
   `OpenGVLab/InternVL3_5-{2B,8B,38B}-HF`.
 - V-JEPA 2: the official repository at `code/.local/vjepa2` and the ViT-L checkpoint at `code/.local/models/vitl.pt`.
