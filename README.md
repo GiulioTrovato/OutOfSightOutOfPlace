@@ -10,10 +10,10 @@ Politecnico di Milano
 
 Accepted at the **AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models**.
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.09192-b31b1b?logo=arxiv)](https://arxiv.org/abs/2612.09192)
 [![GitHub](https://img.shields.io/badge/GitHub-OutOfSightOutOfPlace-181717?logo=github)](https://github.com/GiulioTrovato/OutOfSightOutOfPlace)
 [![OpenReview](https://img.shields.io/badge/OpenReview-WNEbE83N47-8c1b13)](https://openreview.net/forum?id=WNEbE83N47)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-OutOfSightOutOfPlace-yellow)](https://huggingface.co/datasets/GiulioTrovato/OutOfSightOutOfPlace)
-<!-- TODO(camera-ready): arXiv badge, paper PDF link -->
 
 ---
 
@@ -172,13 +172,15 @@ Code in `code/occlusion_memory_benchmark/memory_v2/code/`; the paper's dataset u
 ## Citation
 
 ```bibtex
-@inproceedings{trovato2027outofsight,
-  title     = {Out of Sight, Out of Place: Colour Survives Occlusion in Video-Language Models, Location Does Not},
-  author    = {Trovato, Giulio and Sbrolli, Cristian},
-  booktitle = {AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models},
-  year      = {2027},
-  url       = {https://openreview.net/forum?id=WNEbE83N47},
-  note      = {Code: https://github.com/GiulioTrovato/OutOfSightOutOfPlace}
+@misc{trovato2026outofsight,
+  title         = {Out of Sight, Out of Place: Colour Survives Occlusion in Video-Language Models, Location Does Not},
+  author        = {Trovato, Giulio and Sbrolli, Cristian},
+  year          = {2026},
+  eprint        = {2612.09192},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.09192},
+  note          = {Accepted at the AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models}
 }
 ```
 

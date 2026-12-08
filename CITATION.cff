@@ -11,7 +11,7 @@ authors:
     given-names: "Cristian"
     affiliation: "Politecnico di Milano"
 preferred-citation:
-  type: conference-paper
+  type: article
   title: "Out of Sight, Out of Place: Colour Survives Occlusion in Video-Language Models, Location Does Not"
   authors:
     - family-names: "Trovato"
@@ -20,6 +20,10 @@ preferred-citation:
     - family-names: "Sbrolli"
       given-names: "Cristian"
       affiliation: "Politecnico di Milano"
-  collection-title: "AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models"
-  year: 2027
-  url: "https://openreview.net/forum?id=WNEbE83N47"
+  journal: "arXiv preprint arXiv:2612.09192"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.09192"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2612.09192"
+  notes: "Accepted at the AAAI-27 Workshop on Geometric and Spatial Reasoning in Vision-Language Models"
