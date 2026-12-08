@@ -1,4 +1,4 @@
-# OutOfSightOutOfPlace
+# Out Of Sight, Out Of Place
 
 ### Out of Sight, Out of Place
 
